@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Monse ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffd1dc);
+    background-size: 400% 400%;
+    animation: fondo 10s ease infinite;
+}
+
+/* ANIMACIÓN FONDO */
+@keyframes fondo {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* TEXTO */
+h1 {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    font-size: 50px;
+    z-index: 10;
+    color: red;
+    text-shadow: 0 0 10px white, 0 0 20px pink, 0 0 30px red;
+}
+
+#mensaje {
+    position: absolute;
+    top: 25%;
+    width: 100%;
+    font-size: 26px;
+    z-index: 10;
+    color: red;
+    text-shadow: 0 0 10px white, 0 0 20px pink, 0 0 30px red;
+}
+
+/* BOTÓN */
+.btn {
+    position: absolute;
+    top: 85%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4d6d;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* CORAZONES */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+
+/* FOTOS */
+.foto {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    animation: aparecer 3s infinite alternate;
+    transition: 0.3s;
+}
+
+.foto:hover {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.foto1 { bottom: 10%; left: 10%; }
+.foto2 { bottom: 10%; right: 10%; }
+.foto3 { top: 20%; left: 5%; }
+.foto4 { top: 20%; right: 5%; }
+
+@keyframes aparecer {
+    from {transform: scale(0.9);}
+    to {transform: scale(1.1);}
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="activarMusica()" class="btn">
+💖 Toca aquí
+</button>
+
+<div id="player"></div>
+
+<h1>Te amo Mi Chaparrita ❤️</h1>
+<p id="mensaje"></p>
+
+<img src="foto1.jpg" class="foto foto1">
+<img src="foto2.jpg" class="foto foto2">
+<img src="foto3.jpg" class="foto foto3">
+<img src="foto4.jpg" class="foto foto4">
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="reproducirMusica()" class="btn">
+💖 Toca aquí
+</button>
+
+<script>
+// FRASES
+const frases = [
+"Me encanta tu sonrisa ❤️",
+"No hay un segundo que no salgas de mi mente",
+"Eres lo mejor que me ha pasado",
+"Amo tu forma de ser",
+"Me haces muy feliz",
+"Contigo todo es mejor",
+"Eres mi lugar favorito",
+"Amo tus cachetitos",
+"Me encanta cuando me abrazas",
+"Me gusta tu cintura",
+"Me gusta tu olor",
+"Adoro ver como se dilatan tus ojos al verme",
+"Me encanta cuando me das besos",
+"Amo nuestros sábados de novios",
+"Dormir contigo es lo mejor",
+"Adoro cuando me haces piojito",
+"Desde que llegaste, todo en mi vida es mejor",
+"Tu sonrisa es mi lugar favorito",
+"Amo cada detalle de ti",
+"Eres mi paz",
+"Te elegiría siempre ❤️"
+];
+
+let i = 0;
+const mensaje = document.getElementById("mensaje");
+
+// ESCRIBIR TEXTO
+function escribirTexto(texto, callback) {
+    mensaje.textContent = "";
+    let j = 0;
+
+    let intervalo = setInterval(() => {
+        mensaje.textContent += texto[j];
+        j++;
+
+        if (j >= texto.length) {
+            clearInterval(intervalo);
+            if (callback) callback();
+        }
+    }, 50);
+}
+
+function mostrarFrases() {
+    escribirTexto(frases[i], () => {
+        setTimeout(mostrarFrases, 1500);
+    });
+
+    i = (i + 1) % frases.length;
+}
+
+mostrarFrases();
+
+function reproducirMusica() {
+    const audio = document.getElementById("musica");
+
+    audio.volume = 0; // empieza en silencio
+    audio.play();
+
+    let volumen = 0;
+
+    const fade = setInterval(() => {
+        if (volumen < 1) {
+            volumen += 0.02; // velocidad de subida
+            audio.volume = volumen;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200); // cada 200ms sube poquito
+}
+
+// CORAZONES
+function crearCorazon() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const colores = ["#ff4d6d", "#ff85a1", "#ff99c8", "#ffc2d1"];
+    heart.style.background = colores[Math.floor(Math.random() * colores.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(crearCorazon, 300);
+
+// MENSAJE FINAL
+setTimeout(() => {
+    const final = document.createElement("h1");
+    final.textContent = "Siempre serás tú ❤️";
+    final.style.top = "50%";
+    final.style.position = "absolute";
+    final.style.width = "100%";
+    document.body.appendChild(final);
+}, 25000);
+
+</script>
+
+</body>
+</html>
